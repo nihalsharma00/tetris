@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Modern Tetris</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero-panel">
+      <div>
+        <p class="eyebrow">Browser Tetris</p>
+        <h1>Modern Tetris</h1>
+        <p class="subtitle">7-bag pieces, hold, ghost, wall kicks, levels, local high score, keyboard and mobile controls.</p>
+      </div>
+      <button id="restartTop" class="primary-btn" type="button">Restart</button>
+    </section>
+
+    <section class="game-layout" aria-label="Tetris game">
+      <aside class="side-panel left-panel">
+        <div class="card preview-card">
+          <div class="card-header">
+            <span>Hold</span>
+            <kbd>C</kbd>
+          </div>
+          <canvas id="holdCanvas" width="128" height="128" aria-label="Held piece preview"></canvas>
+        </div>
+
+        <div class="card stats-card">
+          <div class="stat-row">
+            <span>Score</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="stat-row">
+            <span>High Score</span>
+            <strong id="highScore">0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Lines</span>
+            <strong id="lines">0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Level</span>
+            <strong id="level">1</strong>
+          </div>
+        </div>
+      </aside>
+
+      <section class="board-wrap">
+        <div class="board-frame">
+          <canvas id="gameCanvas" width="300" height="600" aria-label="Tetris board"></canvas>
+          <div id="overlay" class="overlay hidden">
+            <div class="overlay-card">
+              <p id="overlayKicker" class="overlay-kicker">Paused</p>
+              <h2 id="overlayTitle">Game Paused</h2>
+              <p id="overlayText">Press P or tap Resume to continue.</p>
+              <div class="overlay-actions">
+                <button id="resumeBtn" class="primary-btn" type="button">Resume</button>
+                <button id="restartBtn" class="secondary-btn" type="button">Restart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side-panel right-panel">
+        <div class="card preview-card">
+          <div class="card-header">
+            <span>Next</span>
+            <kbd>Queue</kbd>
+          </div>
+          <canvas id="nextCanvas" width="128" height="248" aria-label="Next piece preview"></canvas>
+        </div>
+
+        <div class="card controls-card">
+          <h2>Controls</h2>
+          <div class="control-grid">
+            <span>Move</span><kbd>← →</kbd>
+            <span>Soft drop</span><kbd>↓</kbd>
+            <span>Hard drop</span><kbd>Space</kbd>
+            <span>Rotate</span><kbd>↑ / X</kbd>
+            <span>Reverse</span><kbd>Z</kbd>
+            <span>Hold</span><kbd>C</kbd>
+            <span>Pause</span><kbd>P / Esc</kbd>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="mobile-controls" aria-label="Mobile controls">
+      <button data-action="left" type="button">←</button>
+      <button data-action="right" type="button">→</button>
+      <button data-action="rotate" type="button">↻</button>
+      <button data-action="rotateCCW" type="button">↺</button>
+      <button data-action="softDrop" type="button">↓</button>
+      <button data-action="hardDrop" type="button">Drop</button>
+      <button data-action="hold" type="button">Hold</button>
+      <button data-action="pause" type="button">Pause</button>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
